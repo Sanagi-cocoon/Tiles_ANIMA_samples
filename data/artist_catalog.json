@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "@mika_pikazo",
+    "displayName": "Mika Pikazo系",
+    "coloring": "flat_graphic",
+    "lineart": "bold",
+    "tone": "vivid_pop"
+  },
+  {
+    "tag": "@lam_(ramdayo1122)",
+    "displayName": "LAM系",
+    "coloring": "flat_graphic",
+    "lineart": "bold",
+    "tone": "vivid_pop"
+  },
+  {
+    "tag": "@yoneyama_mai",
+    "displayName": "米山舞系",
+    "coloring": "semi_painterly",
+    "lineart": "fine",
+    "tone": "cinematic"
+  },
+  {
+    "tag": "@torino_aqua",
+    "displayName": "torino系",
+    "coloring": "watercolor",
+    "lineart": "colored",
+    "tone": "airy_pastel"
+  },
+  {
+    "tag": "@refeia",
+    "displayName": "refeia系",
+    "coloring": "semi_painterly",
+    "lineart": "colored",
+    "tone": "airy_pastel"
+  },
+  {
+    "tag": "@nixeu",
+    "displayName": "NIXEU系",
+    "coloring": "painterly",
+    "lineart": "lineless",
+    "tone": "dark_moody"
+  },
+  {
+    "tag": "@toosaka_asagi",
+    "displayName": "遠坂あさぎ系",
+    "coloring": "glossy",
+    "lineart": "fine",
+    "tone": "airy_pastel"
+  },
+  {
+    "tag": "@ask_(askzy)",
+    "displayName": "ASK系",
+    "coloring": "semi_painterly",
+    "lineart": "sharp",
+    "tone": "cinematic"
+  }
+]
