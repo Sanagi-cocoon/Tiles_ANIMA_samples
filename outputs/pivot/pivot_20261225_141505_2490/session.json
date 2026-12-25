@@ -1,0 +1,138 @@
+{
+  "id": "pivot_20261225_141505_2490",
+  "title": "真ブレンド @ciloranko × @yoneyama_mai (7点)",
+  "settings": {
+    "basePrompt": "masterpiece, best quality, score_7, newest, safe, 1girl, solo, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+    "mode": "standard",
+    "queueMode": "blend",
+    "pivotAnchorTag": "@ciloranko",
+    "blendAxisTags": [
+      "@ciloranko",
+      "@yoneyama_mai"
+    ],
+    "seed": 1026181681,
+    "width": 768,
+    "height": 1024,
+    "steps": 20,
+    "cfg": 4.5,
+    "samplerName": "er_sde"
+  },
+  "items": [
+    {
+      "id": "item_01_blend_100",
+      "kind": "blend",
+      "artistTag": "@ciloranko",
+      "label": "@ciloranko 100%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "01_blend_100_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "id": "item_02_blend_85_15",
+      "kind": "blend",
+      "artistTag": "@ciloranko, @yoneyama_mai",
+      "label": "@ciloranko 85% + @yoneyama_mai 15%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "02_blend_85_15_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 85
+        },
+        {
+          "tag": "@yoneyama_mai",
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "id": "item_03_blend_70_30",
+      "kind": "blend",
+      "artistTag": "@ciloranko, @yoneyama_mai",
+      "label": "@ciloranko 70% + @yoneyama_mai 30%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "03_blend_70_30_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 70
+        },
+        {
+          "tag": "@yoneyama_mai",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "id": "item_04_blend_50_50",
+      "kind": "blend",
+      "artistTag": "@ciloranko, @yoneyama_mai",
+      "label": "@ciloranko 50% + @yoneyama_mai 50%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "04_blend_50_50_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 50
+        },
+        {
+          "tag": "@yoneyama_mai",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": "item_05_blend_30_70",
+      "kind": "blend",
+      "artistTag": "@ciloranko, @yoneyama_mai",
+      "label": "@ciloranko 30% + @yoneyama_mai 70%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "05_blend_30_70_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 30
+        },
+        {
+          "tag": "@yoneyama_mai",
+          "percent": 70
+        }
+      ]
+    },
+    {
+      "id": "item_06_blend_15_85",
+      "kind": "blend",
+      "artistTag": "@ciloranko, @yoneyama_mai",
+      "label": "@ciloranko 15% + @yoneyama_mai 85%",
+      "resolvedPrompt": "best quality, newest, safe, 1girl, solo, @ciloranko, long brown wave hair, straight hair, neutral eyes, gentle smile, looking at viewer, slender, collarbone, bare midriff, navel, off-white cardigan, open cardigan, lightweight fabric cardigan, loose sleeves, black leather crop top, fitted strapless leather top, minimalist outfit, low-waist blue jeans, standing, relaxed posture, cowboy shot, straight-on, front view, clean sunlit minimalist room, plain wall, window light, soft natural daylight, depth of field, softly blurred background. A straight-on cowboy shot of a young woman with long brown wave hair standing calmly and looking at the viewer in soft natural daylight. She wears an unbuttoned, lightweight off-white fabric cardigan draped softly over a plain fitted black glossy leather crop top that shows her collarbone and bare midriff, paired with simple low-waist jeans against a clean, softly blurred sunlit room.",
+      "status": "done",
+      "filename": "06_blend_15_85_1026181681.png",
+      "seed": 1026181681,
+      "blendAxes": [
+        {
+          "tag": "@ciloranko",
+          "percent": 15
+        },
+        {
+          "tag": "@yoneyama_mai",
+          "percent": 85
+        }
+      ]
+    }
+  ]
+}
