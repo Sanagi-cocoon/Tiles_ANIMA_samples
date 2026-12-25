@@ -79,6 +79,47 @@ def normalize_prompt_for_match(prompt: str) -> str:
     return s
 
 
+def format_weighted_blend_tags(blend_axes: list[dict[str, Any]]) -> str:
+    active = [ax for ax in blend_axes if ax.get("tag") and int(ax.get("percent") or 0) > 0]
+    parts: list[str] = []
+    for ax in active:
+        tag = str(ax["tag"])
+        pct = int(ax["percent"])
+        if len(active) == 1 or pct >= 100:
+            parts.append(tag)
+        else:
+            escaped = tag.replace("(", r"\(").replace(")", r"\)")
+            parts.append(f"({escaped}:{pct / 100:.2f})")
+    return ", ".join(parts)
+
+
+def synthesize_blend_prompt(raw_prompt: str, blend_axes: list[dict[str, Any]]) -> str:
+    """Reflect multi-axis Conditioning Blend ratios into resolvedPrompt as weighted tags."""
+    prompt = (raw_prompt or "").strip()
+    active = [ax for ax in blend_axes if ax.get("tag") and int(ax.get("percent") or 0) > 0]
+    if not prompt or len(active) < 2:
+        return prompt
+
+    weighted = format_weighted_blend_tags(active)
+    if not weighted or weighted in prompt:
+        return prompt
+
+    csv_tags = ", ".join(str(ax["tag"]) for ax in active)
+    csv_re = re.compile(re.escape(csv_tags), re.IGNORECASE)
+    if csv_re.search(prompt):
+        return csv_re.sub(lambda _: weighted, prompt, count=1)
+
+    first_re = re.compile(re.escape(str(active[0]["tag"])), re.IGNORECASE)
+    if first_re.search(prompt):
+        return first_re.sub(lambda _: weighted, prompt, count=1)
+
+    subj_re = re.compile(r"(\b(?:solo|1girl|1boy)\s*,)", re.IGNORECASE)
+    if subj_re.search(prompt):
+        return subj_re.sub(lambda m: f"{m.group(1)} {weighted},", prompt, count=1)
+
+    return f"{weighted}, {prompt}"
+
+
 def exact_prompt_key(item: dict[str, Any], blend_axes_raw: list[dict[str, Any]]) -> str:
     """Build exact-match deduplication key.
 
@@ -443,7 +484,10 @@ def build_manifest() -> tuple[dict[str, Any], dict[str, int]]:
                 "height": int(settings.get("height") or 1024),
                 "steps": settings.get("steps"),
                 "cfg": settings.get("cfg"),
-                "resolvedPrompt": str(raw_item.get("resolvedPrompt") or ""),
+                "resolvedPrompt": synthesize_blend_prompt(
+                    str(raw_item.get("resolvedPrompt") or ""),
+                    blend_axes_clean,
+                ),
                 # Linked style-less master baseline
                 "masterId": master_id,
                 "masterImage": master_image,
