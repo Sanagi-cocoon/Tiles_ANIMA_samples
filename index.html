@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANPivot Tiles — Style Comparison Archive</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand" aria-label="ANPivot Tiles Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="8" height="8" rx="2" fill="currentColor" opacity="0.95"/>
+            <rect x="13.5" y="2.5" width="8" height="8" rx="2" fill="currentColor" opacity="0.45"/>
+            <rect x="2.5" y="13.5" width="8" height="8" rx="2" fill="currentColor" opacity="0.45"/>
+            <rect x="13.5" y="13.5" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-name">ANPivot</span>
+        <span class="brand-sub">Tiles</span>
+      </a>
+
+      <nav class="mode-switch" role="tablist" aria-label="表示切替">
+        <button id="nav-overview" class="mode-tab" role="tab" data-view="overview" aria-selected="true">
+          Overview
+        </button>
+        <button id="nav-tiles" class="mode-tab" role="tab" data-view="tiles" aria-selected="false">
+          Tiles
+          <span id="nav-tiles-count" class="tab-count">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="ライト / ダーク切替" aria-label="テーマ切替">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-overview" class="view-section">
+      <div class="container">
+        <div class="hero-block">
+          <div class="hero-copy">
+            <p class="eyebrow">STYLE PIVOT ARCHIVE</p>
+            <h1 class="hero-title">画風ピボット比較アーカイブ</h1>
+            <p class="hero-desc">
+              画風なしの基準画像（<code>master/</code>）を軸に、セッション単位の出力を横断索引化。<code>@artist</code> タグ別のソートや複数タイルの並置比較がシームレスに行えます。
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button id="hero-open-tiles" class="btn-primary" type="button">
+              全タイルを探索する
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div id="kpi-strip" class="kpi-strip"></div>
+
+        <!-- Demo Notice (shown only if demo sessions are present) -->
+        <div id="demo-notice" class="demo-notice hidden">
+          <span class="demo-dot" aria-hidden="true"></span>
+          <span>
+            サンプルセッション（<code>demo_*</code>）が含まれています。不要になったら <code>outputs/pivot/demo_*</code> を削除して <code>build_manifest.py</code> を再実行すると実データのみになります。
+          </span>
+        </div>
+
+        <!-- Master Reference Section -->
+        <div id="overview-masters-section" class="overview-masters-section hidden">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Master References</h2>
+              <p class="section-sub">画風タグなしの基準画像（<code>master/</code>）。クリックすると該当マスタに紐づくタイルを固定比較モードで開きます。</p>
+            </div>
+          </div>
+          <div id="master-strip" class="master-strip"></div>
+        </div>
+
+        <!-- Sessions Section -->
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sessions</h2>
+            <p class="section-sub">同一構図・同一 Seed で比較したピボット単位。クリックで該当セッションのタイル比較へ移動します。</p>
+          </div>
+          <div class="session-mode-filter" id="overview-mode-pills">
+            <button class="pill active" data-mode="all" type="button">All</button>
+            <button class="pill" data-mode="single" type="button">Single</button>
+            <button class="pill" data-mode="overlay" type="button">Overlay</button>
+            <button class="pill" data-mode="blend" type="button">Blend</button>
+          </div>
+        </div>
+
+        <div id="session-grid" class="session-grid"></div>
+
+        <!-- Quick Index: Artists & Style Attributes -->
+        <div class="overview-split">
+          <div class="overview-panel">
+            <div class="panel-head">
+              <h2 class="section-title">Artist Tags</h2>
+              <span class="panel-hint">クリックでセッション横断比較</span>
+            </div>
+            <div id="overview-artists" class="artist-chip-cloud"></div>
+          </div>
+
+          <div class="overview-panel">
+            <div class="panel-head">
+              <h2 class="section-title">Style Facets</h2>
+              <span class="panel-hint">作家辞書属性から絞り込み</span>
+            </div>
+            <div id="overview-facets" class="facet-groups"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TILES EXPLORER ==================== -->
+    <section id="view-tiles" class="view-section hidden">
+      <!-- Sticky Controls Bar -->
+      <div class="controls-sticky">
+        <div class="controls-inner">
+          <div class="controls-row-primary">
+            <!-- Search -->
+            <div class="search-box">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="@artist・プロンプト・Seed で検索（スペース区切りAND）"
+                autocomplete="off"
+              />
+              <button id="search-clear" class="search-clear hidden" type="button" aria-label="検索をクリア">×</button>
+            </div>
+
+            <!-- Session Select -->
+            <select id="session-select" class="ctrl-select" aria-label="セッション絞り込み">
+              <option value="all">All Sessions</option>
+            </select>
+
+            <!-- Sort Select -->
+            <select id="sort-select" class="ctrl-select" aria-label="並び替え">
+              <option value="session_order">出力順（セッション基準）</option>
+              <option value="artist_asc">@artist タグ順（A→Z）</option>
+              <option value="seed_asc">Seed 順</option>
+            </select>
+
+            <!-- Group Toggle -->
+            <div class="segmented" id="group-segmented" role="group" aria-label="グルーピング">
+              <button type="button" class="seg-btn active" data-group="flat" title="フラット表示">Flat</button>
+              <button type="button" class="seg-btn" data-group="session" title="セッション見出しで区切る">Session</button>
+              <button type="button" class="seg-btn" data-group="artist" title="@artist タグごとにまとめる">@Artist</button>
+            </div>
+
+            <!-- Pin Master Toggle -->
+            <button id="master-pin-toggle" class="btn-ghost hidden" type="button" aria-pressed="false" title="左側に Master 基準画像を固定表示">
+              Master 固定
+            </button>
+
+            <!-- Filter Drawer Toggle -->
+            <button id="filter-toggle" class="btn-ghost" type="button" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 6h16M7 12h10M10 18h4"/>
+              </svg>
+              <span>Filters</span>
+              <span id="filter-badge" class="filter-badge hidden">0</span>
+            </button>
+
+            <!-- Density / Columns -->
+            <div class="segmented cols-segmented" id="cols-segmented" role="group" aria-label="列数">
+              <button type="button" class="seg-btn" data-cols="2">2</button>
+              <button type="button" class="seg-btn" data-cols="3">3</button>
+              <button type="button" class="seg-btn active" data-cols="4">4</button>
+              <button type="button" class="seg-btn" data-cols="5">5</button>
+              <button type="button" class="seg-btn" data-cols="6">6</button>
+            </div>
+
+            <!-- Caption Density Toggle -->
+            <button id="caption-toggle" class="icon-btn" type="button" title="ミニマル表示（キャプション簡略化）" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M7 16h10"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Collapsible Advanced Filter Shelf -->
+          <div id="filter-shelf" class="filter-shelf hidden">
+            <div class="filter-group">
+              <span class="filter-label">Mode</span>
+              <div class="pill-row" id="filter-mode">
+                <button class="pill active" data-val="all" type="button">All</button>
+                <button class="pill" data-val="single" type="button">Single</button>
+                <button class="pill" data-val="overlay" type="button">Overlay</button>
+                <button class="pill" data-val="blend" type="button">Blend</button>
+              </div>
+            </div>
+
+            <div class="filter-group" id="filter-master-group">
+              <span class="filter-label">Master</span>
+              <div class="select-row">
+                <select id="filter-master" class="ctrl-select-sm" aria-label="マスタ基準画像">
+                  <option value="all">Master: すべて</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Style</span>
+              <div class="select-row">
+                <select id="filter-coloring" class="ctrl-select-sm" aria-label="塗り">
+                  <option value="all">塗り: すべて</option>
+                </select>
+                <select id="filter-lineart" class="ctrl-select-sm" aria-label="線画">
+                  <option value="all">線画: すべて</option>
+                </select>
+                <select id="filter-tone" class="ctrl-select-sm" aria-label="雰囲気">
+                  <option value="all">雰囲気: すべて</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-shelf-actions">
+              <button id="reset-filters" class="btn-text" type="button">条件をすべてリセット</button>
+            </div>
+          </div>
+
+          <!-- Active Summary & Quick Chips -->
+          <div class="results-meta">
+            <div id="results-summary" class="results-summary"></div>
+            <div id="active-chips" class="active-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiles Workspace (optional left sticky Master Rail + right Tiles Stage) -->
+      <div class="tiles-container">
+        <div id="tiles-layout" class="tiles-layout">
+          <aside id="master-rail" class="master-rail hidden" aria-label="Master 基準画像">
+            <div class="master-rail-card">
+              <div class="master-rail-head">
+                <span class="badge badge-base">MASTER</span>
+                <button id="master-rail-close" class="btn-text btn-xs" type="button">閉じる</button>
+              </div>
+              <div class="master-rail-media">
+                <img id="master-rail-img" src="" alt="Master baseline" />
+              </div>
+              <div class="master-rail-footer">
+                <div id="master-rail-title" class="master-rail-title"></div>
+                <div id="master-rail-meta" class="master-rail-meta"></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="tiles-stage-wrap">
+            <div id="tiles-stage" class="tiles-stage" data-cols="4"></div>
+            <div id="tiles-empty" class="empty-state hidden">
+              <p class="empty-title">条件に一致するタイルがありません</p>
+              <p class="empty-sub">検索語やフィルタ条件を緩めて再度お試しください。</p>
+              <button id="empty-reset-btn" class="btn-ghost" type="button">フィルタをリセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING COMPARE DOCK ==================== -->
+  <aside id="compare-dock" class="compare-dock hidden" aria-label="比較トレイ">
+    <div class="compare-dock-thumbs" id="compare-dock-thumbs"></div>
+    <div class="compare-dock-meta">
+      <span id="compare-dock-count">0 / 4 選択中</span>
+      <span class="compare-dock-hint">最大4枚まで並べて比較</span>
+    </div>
+    <div class="compare-dock-actions">
+      <button id="compare-open-btn" class="btn-primary btn-sm" type="button">比較する</button>
+      <button id="compare-clear-btn" class="btn-text btn-sm" type="button">クリア</button>
+    </div>
+  </aside>
+
+  <!-- ==================== LIGHTBOX DETAIL MODAL ==================== -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-shell">
+      <button id="lb-close" class="modal-close" type="button" aria-label="閉じる">×</button>
+
+      <div class="lightbox-media">
+        <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="前のタイル">‹</button>
+        <div class="lb-image-wrap">
+          <img id="lb-img" src="" alt="" />
+          <div id="lb-baseline-badge" class="lb-baseline-badge hidden">MASTER BASELINE</div>
+        </div>
+        <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="次のタイル">›</button>
+
+        <div class="lb-media-bar">
+          <span id="lb-counter" class="mono">1 / 1</span>
+          <div class="lb-media-actions">
+            <button id="lb-baseline-btn" class="btn-ghost btn-sm hidden" type="button" title="Bキーで Master 基準画像と切替">
+              Master 比較 [B]
+            </button>
+            <button id="lb-compare-btn" class="btn-ghost btn-sm" type="button" title="Cキーで比較に追加">
+              + 比較に追加 [C]
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lightbox-info">
+        <div class="lb-head">
+          <div id="lb-badges" class="badge-row"></div>
+          <h2 id="lb-title" class="lb-title"></h2>
+          <p id="lb-session" class="lb-session"></p>
+        </div>
+
+        <div id="lb-blend-box" class="lb-section hidden">
+          <h3 class="lb-label">Blend Ratio</h3>
+          <div id="lb-blend-content"></div>
+        </div>
+
+        <div id="lb-artists-box" class="lb-section hidden">
+          <h3 class="lb-label">Artist Tags（クリックで横断比較）</h3>
+          <div id="lb-artists-list" class="tag-pills"></div>
+        </div>
+
+        <div id="lb-style-box" class="lb-section hidden">
+          <h3 class="lb-label">Style Attributes</h3>
+          <div id="lb-style-attrs" class="attr-grid"></div>
+        </div>
+
+        <div class="lb-section">
+          <h3 class="lb-label">Generation Specs</h3>
+          <dl id="lb-specs" class="specs-grid"></dl>
+        </div>
+
+        <div class="lb-section">
+          <div class="lb-label-row">
+            <h3 class="lb-label">Resolved Prompt</h3>
+            <div class="copy-actions">
+              <button id="lb-copy-recipe" class="btn-text btn-xs" type="button">タグをコピー</button>
+              <button id="lb-copy-prompt" class="btn-text btn-xs" type="button">全文コピー</button>
+            </div>
+          </div>
+          <pre id="lb-prompt" class="prompt-box"></pre>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== SIDE-BY-SIDE COMPARE MODAL ==================== -->
+  <div id="compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmp-heading">
+    <div class="compare-shell">
+      <div class="compare-header">
+        <div>
+          <h2 id="cmp-heading" class="compare-title">Side-by-Side Comparison</h2>
+          <p class="compare-sub">選択したタイルと画風なし Master 画像を並べて比較できます。</p>
+        </div>
+        <div class="compare-header-actions">
+          <label class="inline-check" id="cmp-master-col-wrap">
+            <input id="cmp-master-col-toggle" type="checkbox" checked />
+            <span>Master を先頭列に並べる</span>
+          </label>
+          <button id="cmp-close" class="modal-close-inline" type="button" aria-label="比較を閉じる">×</button>
+        </div>
+      </div>
+
+      <div id="compare-columns" class="compare-columns"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Optional local file:// fallback manifest generated by build_manifest.py -->
+  <script src="./manifest.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
