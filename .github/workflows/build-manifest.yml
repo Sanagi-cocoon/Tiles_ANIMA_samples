@@ -1,0 +1,46 @@
+name: Build ANPivot Tiles Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "master/**"
+      - "outputs/pivot/**"
+      - "data/artist_catalog.json"
+      - "scripts/build_manifest.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-manifest
+  cancel-in-progress: false
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate manifest.json and manifest.js
+        run: python3 scripts/build_manifest.py
+
+      - name: Commit updated manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json manifest.js
+          if git diff --cached --quiet; then
+            echo "No manifest changes."
+          else
+            git commit -m "chore: rebuild manifest [skip ci]"
+            git push
+          fi
