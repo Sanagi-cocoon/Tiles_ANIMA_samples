@@ -1758,6 +1758,13 @@ html[data-theme="light"] .lightbox-media {
   color: var(--text);
 }
 
+.lb-prompt-note {
+  margin: -2px 0 2px;
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
 .prompt-box {
   margin: 0;
   padding: 10px 12px;

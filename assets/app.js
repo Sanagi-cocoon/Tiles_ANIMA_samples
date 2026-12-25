@@ -129,6 +129,7 @@
     lbStyleBox: $("lb-style-box"),
     lbStyleAttrs: $("lb-style-attrs"),
     lbSpecs: $("lb-specs"),
+    lbPromptNote: $("lb-prompt-note"),
     lbPrompt: $("lb-prompt"),
     lbCopyRecipe: $("lb-copy-recipe"),
     lbCopyPrompt: $("lb-copy-prompt"),
@@ -202,6 +203,55 @@
       )
       .join("");
     return `<div class="blend-bar-wrap"><div class="blend-bar">${segs}</div><div class="blend-legend">${legend}</div></div>`;
+  }
+
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function formatWeightedBlendTags(axes) {
+    return axes
+      .filter((a) => a && a.tag && Number(a.percent) > 0)
+      .map((a) => {
+        const pct = Number(a.percent);
+        if (axes.length === 1 || pct >= 100) return a.tag;
+        const escapedTag = String(a.tag).replace(/([()])/g, "\\$1");
+        const weight = (pct / 100).toFixed(2);
+        return `(${escapedTag}:${weight})`;
+      })
+      .join(", ");
+  }
+
+  function resolveDisplayPrompt(item) {
+    const raw = String(item?.resolvedPrompt || "").trim();
+    const axes = Array.isArray(item?.blendAxes)
+      ? item.blendAxes.filter((a) => a && a.tag && Number(a.percent) > 0)
+      : [];
+    if (!raw || axes.length === 0) return raw;
+
+    const weighted = formatWeightedBlendTags(axes);
+    if (!weighted) return raw;
+    if (raw.includes(weighted)) return raw;
+
+    // 1. Replace comma-separated artistTag span if present (e.g. "@a, @b")
+    const rawArtistCsv = axes.map((a) => a.tag).join(", ");
+    const csvRe = new RegExp(escapeRegex(rawArtistCsv), "i");
+    if (axes.length >= 2 && csvRe.test(raw)) {
+      return raw.replace(csvRe, weighted);
+    }
+
+    // 2. Replace Axis 1 placeholder tag (ANPivot stores blendAxes[0].prompt in resolvedPrompt)
+    const firstTagRe = new RegExp(escapeRegex(axes[0].tag), "i");
+    if (firstTagRe.test(raw)) {
+      return raw.replace(firstTagRe, weighted);
+    }
+
+    // 3. Fallback: insert right after subject ("solo," or "1girl,")
+    const subjectRe = /(\b(?:solo|1girl|1boy)\s*,)/i;
+    if (subjectRe.test(raw)) {
+      return raw.replace(subjectRe, `$1 ${weighted},`);
+    }
+    return `${weighted}, ${raw}`;
   }
 
   function primaryTitleForItem(item) {
@@ -841,7 +891,7 @@
     const tokenSets = items.map(
       (it) =>
         new Set(
-          (it.resolvedPrompt || "")
+          resolveDisplayPrompt(it)
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean)
@@ -881,7 +931,7 @@
     }
 
     for (const it of items) {
-      const diffPromptHtml = (it.resolvedPrompt || "")
+      const diffPromptHtml = resolveDisplayPrompt(it)
         .split(",")
         .map((raw) => raw.trim())
         .filter(Boolean)
@@ -1022,7 +1072,16 @@
       <div><dt>Master</dt><dd>${esc(it.masterTitle || "-")}</dd></div>
     `;
 
-    els.lbPrompt.textContent = it.resolvedPrompt || "";
+    const isMultiBlend = Array.isArray(it.blendAxes) && it.blendAxes.length >= 2;
+    if (isMultiBlend) {
+      els.lbPromptNote.textContent =
+        "※ 真ブレンド（Conditioning比率合成）出力のため、各軸の比率を重み表記 (@tag:0.xx) として反映しています。";
+      els.lbPromptNote.classList.remove("hidden");
+    } else {
+      els.lbPromptNote.classList.add("hidden");
+    }
+
+    els.lbPrompt.textContent = resolveDisplayPrompt(it);
     updateLightboxCompareBtn();
   }
 
@@ -1321,13 +1380,13 @@
       if (!it) return;
       const recipe =
         it.blendAxes && it.blendAxes.length
-          ? it.blendAxes.map((a) => `${a.tag} (${a.percent}%)`).join(" + ")
+          ? formatWeightedBlendTags(it.blendAxes)
           : [it.pivotAnchorTag, it.artistTag].filter(Boolean).join(", ");
       copyText(recipe || it.label, "タグレシピ");
     });
     els.lbCopyPrompt.addEventListener("click", () => {
       const it = state.filteredItems[state.lightboxIndex];
-      if (it) copyText(it.resolvedPrompt || "", "プロンプト全文");
+      if (it) copyText(resolveDisplayPrompt(it), "プロンプト全文");
     });
 
     // Compare modal events
